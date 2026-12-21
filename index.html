@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualisasi Data Handheld LiDAR</title>
+
+  <link href="lib/font/font.css" rel="stylesheet">
+
+  <link href="lib/cesium/Widgets/widgets.css" rel="stylesheet">
+  <link href="css/style.css?v=23" rel="stylesheet">
+</head>
+<body>
+  <aside class="panel" id="panel" aria-label="Daftar objek 3D">
+    <header class="panel-kepala">
+      <h1 id="judul"></h1>
+      <p id="subjudul"></p>
+    </header>
+
+    <section id="bagian-jelajah" class="bagian-jelajah" hidden>
+      <h2>Jelajah jalur</h2>
+      <div id="daftar-jelajah"></div>
+    </section>
+
+    <div class="baris baris-semua">
+      <label for="saklar-semua">
+        <span class="nama">Semua objek</span>
+        <span class="ket" id="jumlah-tampil"></span>
+      </label>
+      <input type="checkbox" role="switch" class="saklar" id="saklar-semua">
+    </div>
+
+    <nav class="daftar" id="daftar" aria-label="Objek per plot"></nav>
+  </aside>
+
+  <main class="peta">
+    <div id="cesium"></div>
+
+    <button class="tombol tombol-panel" id="tombol-panel" aria-controls="panel" aria-expanded="true">Daftar objek</button>
+
+    <div class="alat">
+      <div class="segmen" role="group" aria-label="Peta dasar">
+        <button data-dasar="foto">Foto udara</button>
+        <button data-dasar="satelit">Satelit</button>
+        <button data-dasar="jalan">Jalan</button>
+      </div>
+      <button class="tombol" id="tombol-label" aria-pressed="true">Label</button>
+      <button class="tombol" id="tombol-atas">Dari atas</button>
+      <button class="tombol" id="tombol-semua">Lihat semua</button>
+    </div>
+
+    <button class="kompas" id="kompas" title="Klik untuk menghadap utara">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <g id="kompas-piringan">
+          <path class="utara" d="M36 18 L41 36 H31 Z"/>
+          <path class="selatan" d="M36 54 L31 36 H41 Z"/>
+          <text class="u" x="36" y="13">U</text><text x="64" y="40">T</text>
+          <text x="36" y="67">S</text><text x="8" y="40">B</text>
+        </g>
+      </svg>
+    </button>
+
+    <section class="bar-jelajah" id="bar-jelajah" aria-label="Kendali jelajah jalur" hidden>
+      <div class="bar-baris">
+        <button class="tombol-kecil utama" id="jj-main">Putar</button>
+        <input type="range" id="jj-waktu" min="0" step="0.1" aria-label="Posisi di jalur">
+        <span class="jam" id="jj-jam"></span>
+        <button class="tombol-kecil" id="jj-keluar">Keluar</button>
+      </div>
+      <div class="bar-baris bar-opsi">
+        <strong id="jj-judul"></strong>
+        <div class="segmen" id="jj-laju" role="group" aria-label="Kecepatan"></div>
+        <div class="segmen" id="jj-tampilan" role="group" aria-label="Tampilan">
+          <button data-tampilan="titik">Titik</button>
+          <button data-tampilan="mesh">Mesh</button>
+        </div>
+        <label class="ukuran">Ukuran titik <input type="range" id="jj-ukuran" min="1" max="6" step="0.5"></label>
+        <div class="pilihan">
+          <button class="tombol-kecil" id="jj-label">Label</button>
+          <button class="tombol-kecil" id="jj-jalur">Jalur</button>
+          <button class="tombol-kecil" id="jj-peta">Peta</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="popup" id="popup" aria-live="polite" hidden></section>
+    <div class="pesan" id="pesan" role="status" hidden></div>
+  </main>
+
+  <script src="lib/cesium/Cesium.js"></script>
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="js/ion.js"></script>
+  <script src="js/config.js?v=23"></script>
+  <script src="js/jelajah.js?v=23"></script>
+  <script src="js/app.js?v=23"></script>
+</body>
+</html>
